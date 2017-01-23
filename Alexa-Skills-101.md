@@ -112,12 +112,17 @@ In this repo, you will find the __index.js__ file containing the code (with exte
 
 ## Hosting your function in AWS
 
-To create the Lambda function for our skill we need to go to the [AWS](https://aws.amazon.com/)website and log in.
+To create the Lambda function for our skill we need to go to the [AWS](https://aws.amazon.com/) website and log in.
 
-Here select the Lambda option under the Compute section. Create a new Lambda function and select the Blank function template.For the trigger select '**Alexa Skills Kit**". Give your function a name and for '**Runtime**' select Node.js 4.3.
-Now in the '**Code entry type**' drop-down menu select '**Upload from Zip**' and upload the '**AlexaLambda.zip**' from this repo.
+Here select the Lambda option under the Compute section. Create a new Lambda function and select the Blank function template.For the trigger select **'Alexa Skills Kit'**. Give your function a name and for '**Runtime**' select **'Node.js 4.3'**.
 
+Now in the '**Code entry type**' drop-down menu select '**Upload from Zip**' and upload the '**AlexaLambda.zip**' from this repo. In the **'Handler'** section you should enter the name the name that you assigned to you handler following this format: _nameOfJSfile.nameOfHandler_.
 
+In the **'Role'** menu chose **'Create a custom role'**, you will be redirected to the IAM service, leave the default options and click **'Allow'**.Now back in the Lambda portal click **'Next'**, then click **'Create function'**.
+
+You have now create your Lambda function, now we just need to connect it with your skill!
+
+## Connect it with your skill
 
  
 
