@@ -10,7 +10,7 @@ For this tutorial, we will be building a custom skill called **superTODO**, whic
 
 # Table of contents:
 
-* How Alexa works
+* [How Alexa works](#H1)
 * Getting ready for development
 * Creating a skill in the Developer Portal
 * Declaring the interaction model
@@ -23,7 +23,7 @@ For this tutorial, we will be building a custom skill called **superTODO**, whic
   * Publishing your skill to the Alexa
 
 
-# How Alexa works:
+#<a name = "#H1">How Alexa works</a>:
 
 In order to develop an Alexa Skill we should first understand how it works:
 
