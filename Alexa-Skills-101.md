@@ -32,6 +32,9 @@ In order to develop an Alexa Skill we should first understand how it works:
 The connection between steps 1 and 2 are internally made by Amazon's API. Hence we will be focusing on how to use data from step 2 to connect it with steps 3 and 4.
 
 # Getting ready for development:
+
+To be able to follow this tutorial properly please clone this repository to your computer.
+
 As you probably already know the Alexa engine is powered by Amazon.So in order to develop a skill, you will first need to create an Amazon developer account.To do this go to the <a href = "https://developer.amazon.com"> Amazon Developer Portal </a> and sign in with your account or create a new one. You will also need an Amazon Web Service (AWS) account in order to host the Lambda function that will process the requests from Alexa.When you create the AWS account be sure to select the **US East Region** on the top right corner as it is the only one that supports free Lambda functions.
 
 # Creating a skill in the developer portal
@@ -120,10 +123,32 @@ Now in the '**Code entry type**' drop-down menu select '**Upload from Zip**' and
 
 In the **'Role'** menu chose **'Create a custom role'**, you will be redirected to the IAM service, leave the default options and click **'Allow'**.Now back in the Lambda portal click **'Next'**, then click **'Create function'**.
 
-You have now create your Lambda function, now we just need to connect it with your skill!
+You have now created your Lambda function, now we just need to connect it with your skill!
 
-## Connect it with your skill
+##Connect it with your skill
+In your Lambda function, there is an ARN identifier on the top right corner, copy this.
+Go back to the Developer Portal where we left off and go to the configuration tab.
+Here select **'AWS Lambda ARN'** and paste the ARN identifier you just copied.And set **'Account Linking'** to No.
 
- 
+The last thing you need to do is to make sure that your **Application ID** matches the one in the endpoint.For this open the **index.js** file and in line 22 make the following change (you can get the ID next to your skill's name in the developer portal):
+
+``` js
+  if (event.session.application.applicationId !== "PASTE YOUR APPPLICATION ID HERE")
+``` 
+
+Now compress the following files in on ZIP folder: **index.js, packages.json, node_modules**. Upload this new ZIP file to your Lambda function.
+
+**NOTE: **
+We upload these last two files as we are using NPM packages.For this project we used the **alexa-sdk** package and the **require** package to make HTTP requests.
+So if you want to start your own project without this boilerplate remember to run the following commands in the directory you are working:
+
+ ``` bash
+  npm install
+  npm install --save alexa-sdk
+  npm install -g require
 
 
+``` 
+
+And CONGRATULATIONS, you have built your own Alexa Skill !!
+You should now be able to test it under the Test tab, or if you have an Alexa-enabled device linked with the same Amazon account you used for development you can try it there too.
